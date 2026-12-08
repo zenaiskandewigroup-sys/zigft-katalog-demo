@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Layanan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#FAFAFA] text-[#111827] antialiased pb-24">
+
+  <script>
+    // =====================================================================
+    // PUSAT EDIT KONTEN KLIEN (CUMA UBAH BAGIAN INI SAJA, BAWAH JANGAN SENTUH)
+    // =====================================================================
+    const CONFIG = {
+      namaBisnis: "Melati Wedding Organizer",
+      labelKategori: "Wedding & Event Planner • Palembang",
+      judulUtama: "Wujudkan Pernikahan Impian Tanpa Ribet",
+      subJudul: "Cek daftar paket lengkap dan galeri dekorasi kami langsung dari HP tanpa perlu download file PDF.",
+      nomorWA: "6281234567890", // Wajib awali 62 tanpa tanda + atau spasi
+      instagram: "@melati.wo",
+
+      // Nama file gambar (upload ke GitHub dengan nama ini, atau biarkan pakai gambar cadangan otomatis)
+      logo: "logo.png",
+      fotoHero: "hero.jpg",
+
+      // Daftar Paket Harga (Pengganti PDF & Linktree)
+      paket: [
+        {
+          nama: "Paket Intimate Akad",
+          harga: "Rp 6.500.000",
+          badge: "Terlaris",
+          fasilitas: ["Makeup & Busana Pengantin", "Dekorasi Akad Minimalis", "Dokumentasi Foto & Video"]
+        },
+        {
+          nama: "Paket Silver Resepsi",
+          harga: "Rp 12.000.000",
+          badge: "Favorit",
+          fasilitas: ["Pelaminan Modern 6 Meter", "3 Pasang Busana + Makeup", "MC & Tim Organizer 5 Orang"]
+        },
+        {
+          nama: "Paket Gold All-In",
+          harga: "Rp 22.500.000",
+          badge: "Lengkap",
+          fasilitas: ["Full Dekorasi Gedung/Rumah", "Catering 300 Porsi + Gubukan", "Foto, Video Cinematic & Album"]
+        }
+      ],
+
+      // Galeri Proyek / Karya (Maksimal 4 foto)
+      karya: [
+        { judul: "Dekorasi Akad Adat", foto: "karya-1.jpg" },
+        { judul: "Pelaminan Modern Putih", foto: "karya-2.jpg" },
+        { judul: "Intimate Garden Party", foto: "karya-3.jpg" },
+        { judul: "Resepsi Gedung Utama", foto: "karya-4.jpg" }
+      ]
+    };
+    // =====================================================================
+  </script>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img id="el-logo" src="" alt="Logo" onerror="this.style.display='none'" class="w-9 h-9 rounded-full object-cover border border-gray-200" />
+        <span id="el-nama" class="font-bold text-base tracking-tight"></span>
+      </div>
+      <a id="el-wa-top" href="#" target="_blank" class="bg-[#111827] text-white text-xs font-semibold px-4 py-2 rounded-full">
+        Chat WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-4xl mx-auto px-4 pt-8 pb-10">
+    <p id="el-kategori" class="text-xs font-semibold uppercase tracking-widest text-gray-500 mb-2"></p>
+    <h1 id="el-judul" class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3"></h1>
+    <p id="el-subjudul" class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6"></p>
+    <div class="flex gap-3 mb-8">
+      <a href="#paket" class="bg-[#111827] text-white text-sm font-semibold px-5 py-3 rounded-xl">Lihat Daftar Paket</a>
+      <a href="#galeri" class="bg-white border border-gray-300 text-gray-800 text-sm font-semibold px-5 py-3 rounded-xl">Galeri Karya</a>
+    </div>
+    <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-gray-200 border border-gray-200">
+      <img id="el-hero" src="" alt="Hero" onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80'" class="w-full h-full object-cover" />
+    </div>
+  </section>
+
+  <!-- DAFTAR PAKET & HARGA -->
+  <section id="paket" class="max-w-4xl mx-auto px-4 py-10 border-t border-gray-200">
+    <h2 class="text-xl font-bold mb-1">Daftar Paket & Layanan</h2>
+    <p class="text-xs text-gray-500 mb-6">Pilih paket sesuai kebutuhan Anda untuk konsultasi langsung via WhatsApp.</p>
+    <div id="el-paket-list" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- GALERI KARYA -->
+  <section id="galeri" class="max-w-4xl mx-auto px-4 py-10 border-t border-gray-200">
+    <h2 class="text-xl font-bold mb-1">Portofolio & Hasil Karya</h2>
+    <p class="text-xs text-gray-500 mb-6">Dokumentasi beberapa proyek yang telah kami tangani.</p>
+    <div id="el-karya-list" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="max-w-4xl mx-auto px-4 py-8 border-t border-gray-200 text-center text-xs text-gray-500">
+    <p id="el-footer-brand" class="font-semibold text-gray-800 mb-1"></p>
+    <p id="el-footer-ig" class="mb-3"></p>
+    <p class="text-[11px] text-gray-400">Preview Katalog Digital oleh ZIGFT Studio</p>
+  </footer>
+
+  <!-- TOMBOL MELAYANG BAWAH (MOBILE) -->
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 p-3 md:hidden">
+    <div class="flex gap-2">
+      <a href="#paket" class="flex-1 text-center py-2.5 rounded-xl border border-gray-300 text-xs font-bold">Lihat Harga</a>
+      <a id="el-wa-bottom" href="#" target="_blank" class="flex-1 text-center py-2.5 rounded-xl bg-[#111827] text-white text-xs font-bold">Tanya via WA</a>
+    </div>
+  </div>
+
+  <script>
+    const buatLinkWA = (pesan) => `https://wa.me/${CONFIG.nomorWA}?text=${encodeURIComponent(pesan)}`;
+    const fallbackFoto = [
+      "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80",
+      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600&q=80",
+      "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80",
+      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80"
+    ];
+
+    document.title = CONFIG.namaBisnis;
+    document.getElementById("el-logo").src = CONFIG.logo;
+    document.getElementById("el-nama").textContent = CONFIG.namaBisnis;
+    document.getElementById("el-kategori").textContent = CONFIG.labelKategori;
+    document.getElementById("el-judul").textContent = CONFIG.judulUtama;
+    document.getElementById("el-subjudul").textContent = CONFIG.subJudul;
+    document.getElementById("el-hero").src = CONFIG.fotoHero;
+    document.getElementById("el-footer-brand").textContent = CONFIG.namaBisnis;
+    document.getElementById("el-footer-ig").textContent = "Instagram: " + CONFIG.instagram;
+
+    const pesanUmum = `Halo ${CONFIG.namaBisnis}, saya lihat katalog web-nya dan ingin konsultasi layanan.`;
+    document.getElementById("el-wa-top").href = buatLinkWA(pesanUmum);
+    document.getElementById("el-wa-bottom").href = buatLinkWA(pesanUmum);
+
+    document.getElementById("el-paket-list").innerHTML = CONFIG.paket.map(p => `
+      <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full mb-3">${p.badge}</span>
+          <h3 class="font-bold text-base mb-1">${p.nama}</h3>
+          <p class="text-xl font-extrabold text-gray-900 mb-4">${p.harga}</p>
+          <ul class="space-y-2 text-xs text-gray-600 mb-6">
+            ${p.fasilitas.map(f => `<li class="flex items-start gap-2"><span>•</span><span>${f}</span></li>`).join("")}
+          </ul>
+        </div>
+        <a href="${buatLinkWA(`Halo ${CONFIG.namaBisnis}, saya tertarik dengan ${p.nama} (${p.harga}). Boleh info detailnya?`)}" target="_blank" class="block text-center bg-[#111827] text-white text-xs font-semibold py-3 rounded-xl">
+          Pilih Paket Ini
+        </a>
+      </div>
+    `).join("");
+
+    document.getElementById("el-karya-list").innerHTML = CONFIG.karya.map((k, i) => `
+      <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+        <div class="aspect-square bg-gray-100">
+          <img src="${k.foto}" alt="${k.judul}" onerror="this.src='${fallbackFoto[i % fallbackFoto.length]}'" class="w-full h-full object-cover" />
+        </div>
+        <p class="p-2.5 text-xs font-medium text-gray-800 truncate">${k.judul}</p>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
